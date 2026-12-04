@@ -24,10 +24,10 @@ Makes the whole site easy to crawl, index, trust and quote, once, so every page 
 
 Before doing anything, load the site's AEO/SEO profile.
 
-1. **Find it.** Check the project's CLAUDE.md or AGENTS.md for a line starting `AEO/SEO profile:` and use that path. Otherwise use `aeo-seo/README.md` in the current project. If the user names a site you're not in, check their global CLAUDE.md or AGENTS.md for an `AEO/SEO sites:` list and use that site's path.
+1. **Find it.** Check the project's CLAUDE.md or AGENTS.md for a line starting `AEO/SEO profile:` and use that path. Otherwise use `aeo-seo/README.md` in the current project. If it isn't there, search the project for `aeo-seo/README.md` (skip `node_modules`): use it if there's exactly one, and ask which site if there are several. If the user names a site you're not in, check their global CLAUDE.md or AGENTS.md for an `AEO/SEO sites:` list and use that site's path.
 2. **Read the index.** Open the profile's `README.md` and read the files it lists for every task: at minimum `site.md`, `product.md`, and the Decisions table plus the last two weeks of `aeo-seo-log.md`. Open the other files (banks, competitors, research) only when this task needs them.
 3. **Respect what's settled.** If a decision in the log rules out this work, or the log shows it's already done, stop and say so instead of redoing it. Decisions win over this skill when they conflict.
-4. **Check OpenSEO.** Run `whoami` on the OpenSEO MCP. If it isn't connected, stop and point the user to the OpenSEO setup in this repo's README. Never guess search volumes or rankings.
+4. **Check OpenSEO.** Run `whoami` on the OpenSEO MCP, then `list_projects` to get the ID of the project `site.md` names. If it isn't connected, stop and point the user to the OpenSEO setup in this repo's README. Never guess search volumes or rankings.
 5. **No profile?** If the user named the site in the request, go ahead without one: take the canonical host from the live site and the stack from the repo. Save evidence and the report to `aeo-seo/research/audits/` in the folder that serves the site; in a monorepo, that's the app's folder (`<app>/aeo-seo/research/audits/`). Say in the report that there was no profile, and recommend `aeo-seo-setup` in the next steps. Otherwise, stop and offer two choices: run `aeo-seo-setup` (recommended), or point to where the profile lives.
 
 Never state a fact about the product that isn't in one of the fact sources `product.md` lists. If the work needs one that isn't there, ask, or leave a clearly marked `[placeholder]`.

@@ -11,7 +11,7 @@ Every search query and AI prompt considered for this site, in one place, so nobo
 
 **Columns**
 - **Source:** `hypothesis` (a guess), `autocomplete` (Google suggests it), `volume` (a measured number), `search-console` (the site already gets impressions for it), `ai-prompt` (a prompt you check in ChatGPT, Perplexity and Claude)
-- **Intent:** `pain` (stuck, closest to buying), `eval` (comparing options), `learn` (early research)
+- **Intent:** `eval` (choosing or comparing products or options: closest to the site's primary goal), `pain` (stuck on a problem the product solves), `learn` (early research, definitions)
 - **Status:** `open`, `targeted: <slug>`, `answered-by: <slug>` (covered as an H2 or FAQ), `skip: <reason>`
 
 ## How to pick a query

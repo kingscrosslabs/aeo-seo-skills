@@ -20,10 +20,10 @@ Writes one use-case page: a page for one kind of customer that says, in their ow
 
 Before doing anything, load the site's AEO/SEO profile.
 
-1. **Find it.** Check the project's CLAUDE.md or AGENTS.md for a line starting `AEO/SEO profile:` and use that path. Otherwise use `aeo-seo/README.md` in the current project. If the user names a site you're not in, check their global CLAUDE.md or AGENTS.md for an `AEO/SEO sites:` list and use that site's path.
+1. **Find it.** Check the project's CLAUDE.md or AGENTS.md for a line starting `AEO/SEO profile:` and use that path. Otherwise use `aeo-seo/README.md` in the current project. If it isn't there, search the project for `aeo-seo/README.md` (skip `node_modules`): use it if there's exactly one, and ask which site if there are several. If the user names a site you're not in, check their global CLAUDE.md or AGENTS.md for an `AEO/SEO sites:` list and use that site's path.
 2. **Read the index.** Open the profile's `README.md` and read the files it lists for every task: at minimum `site.md`, `product.md`, and the Decisions table plus the last two weeks of `aeo-seo-log.md`. Open the other files (banks, competitors, research) only when this task needs them.
 3. **Respect what's settled.** If a decision in the log rules out this work, or the log shows it's already done, stop and say so instead of redoing it. Decisions win over this skill when they conflict.
-4. **Check OpenSEO.** Run `whoami` on the OpenSEO MCP. If it isn't connected, stop and point the user to the OpenSEO setup in this repo's README. Never guess search volumes or rankings.
+4. **Check OpenSEO.** Run `whoami` on the OpenSEO MCP, then `list_projects` to get the ID of the project `site.md` names. If it isn't connected, stop and point the user to the OpenSEO setup in this repo's README. Never guess search volumes or rankings.
 5. **No profile?** Stop and offer two choices: run `aeo-seo-setup` (recommended), or point to where the profile lives.
 
 Never state a fact about the product that isn't in one of the fact sources `product.md` lists. If the work needs one that isn't there, ask, or leave a clearly marked `[placeholder]`.
@@ -63,14 +63,14 @@ No approval needed. Follow `references/evidence.md`. Customer evidence comes fir
 - Count independent sources. Fewer than about 3, or none rated `strong`, means the page is thin. Keep going, but the plan says so and building it is the user's call.
 
 **B. What real people say in public**
-- Start with `user-questions.md`, then run `last30days` with the buyer and their pain in several phrasings ("<task> for <buyer>", "how do <buyer> handle <task>", "<buyer> software"). For older threads, or if `last30days` isn't installed, use `exa-search` or web search with `site:reddit.com` or `site:news.ycombinator.com`.
+- Start with `user-questions.md`, then run `last30days` with the buyer and their pain in several phrasings ("<task> for <buyer>", "how do <buyer> handle <task>", "<buyer> software"). For older threads, or if `last30days` isn't installed, use `exa-search` with the question phrased the way a person would post it and no domain filter (it returns forum threads and community posts in one pass); without it, web search on dev.to, Indie Hackers, Stack Overflow and GitHub Discussions. Don't rely on `site:reddit.com`: Reddit refuses most automated reads. If nothing turns up, say so and move on.
 - Public threads and reviews from this buyer count as evidence and can be quoted with a working link to the exact post, words matching exactly.
 - Log new threads in `user-questions.md` in its format.
 
 **C. Search data** (follow `references/openseo-credits.md`: cache first, batch, write back)
 - **Already ranking?** Run `get_search_console_performance` (free) for the target query and variants, with dimensions `['query','page']`. If a page on the site sits at positions 5–20 for it, update that page instead and tell the user.
 - **Real numbers.** One `get_keyword_metrics` call for the target query and the buyer's variants: the buyer's other names, "<task> for <buyer>", "<buyer> software", "best <category> for <buyer>", and question forms from the evidence. Use-case queries are often small. Compare within the set and pick the phrasing buyers use most, not the biggest number in the abstract.
-- **Read the live results** (`get_serp_results`, depth 20): what ranks (vendor use-case pages, listicles, forum threads), what they say about this buyer, the People Also Ask questions, whether an AI Overview appears. Gaps are the angle: generic pages with no real buyer problems, no workflow, no answers to what the buyer asks.
+- **Read the live results** (`get_serp_results`, depth 20, `finalUrls: true`): what ranks (vendor use-case pages, listicles, forum threads), what they say about this buyer, and whether an AI Overview or People Also Ask appears. OpenSEO doesn't return their text: gather the buyer's questions from autocomplete question forms and AI answers instead (see `references/openseo-credits.md`). Gaps are the angle: generic pages with no real buyer problems, no workflow, no answers to what the buyer asks.
 - Use `exa-search` (or web search) to see what AI engines cite for the query, and whether any answer names the product.
 - **Overlap with the site's own pages.** Feature pages and other use-case pages can compete with this one. Fetch the closest sibling's query in the same batch and compare top-10 URL sets: under ~30% shared, build both and link them to each other; 30% or more, don't build, update the existing page and tell the user.
 

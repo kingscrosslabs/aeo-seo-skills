@@ -41,7 +41,7 @@ A comparison page argues for the product and stays believable by saying plainly 
 
 **Question sections:** 3 by default (alternative, choose, switch). Add a fourth only when research shows a question with its own demand that the FAQ can't hold (a pricing query with volume, an AI prompt the product should win). Every other question goes in the FAQ.
 
-**FAQs** (4–6): the People Also Ask and AI-prompt questions that didn't get a section. Include:
+**FAQs** (4–6): the autocomplete-question and AI-prompt questions that didn't get a section (OpenSEO doesn't return People Also Ask questions). Include:
 - **One pricing FAQ** ("How does <product>'s pricing compare to <X>'s?") with like-for-like numbers: the plan the buyer in `product.md` would actually buy on each side, at a stated size. Product prices come only from the pricing fact source. Skip it if the site's Decisions rule out price comparisons.
 - **At most one limits FAQ** where a buyer would ask what the product doesn't do. List the real gaps from the fact sources and end on who the competitor suits better. Skip it if the site's Decisions rule it out.
 - The AI prompts from research that the product should win, worded like the prompt.

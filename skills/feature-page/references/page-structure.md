@@ -60,7 +60,7 @@ What the subject doesn't do, stated plainly, from the fact sources: a platform's
 
 ### FAQs
 
-3–6 questions people actually ask about the subject: People Also Ask, user-questions.md, forums, and the questions the ledger raised.
+3–6 questions people actually ask about the subject: autocomplete question forms and AI answers (OpenSEO doesn't return People Also Ask questions), user-questions.md, forums, and the questions the ledger raised.
 - Question-phrased the way the reader types it. The first sentence of the answer answers it directly, in 40 words or fewer.
 - Every answer is made of ledger claims.
 - If the site keeps approved FAQ answers in a fact source and the template can pull one in by reference, reference it rather than copying the text, so the answer can't drift. Otherwise write the answer fresh for this page. Never paste another page's answer.

@@ -20,10 +20,10 @@ Writes one feature page that tells a buyer exactly what the product does for one
 
 Before doing anything, load the site's AEO/SEO profile.
 
-1. **Find it.** Check the project's CLAUDE.md or AGENTS.md for a line starting `AEO/SEO profile:` and use that path. Otherwise use `aeo-seo/README.md` in the current project. If the user names a site you're not in, check their global CLAUDE.md or AGENTS.md for an `AEO/SEO sites:` list and use that site's path.
+1. **Find it.** Check the project's CLAUDE.md or AGENTS.md for a line starting `AEO/SEO profile:` and use that path. Otherwise use `aeo-seo/README.md` in the current project. If it isn't there, search the project for `aeo-seo/README.md` (skip `node_modules`): use it if there's exactly one, and ask which site if there are several. If the user names a site you're not in, check their global CLAUDE.md or AGENTS.md for an `AEO/SEO sites:` list and use that site's path.
 2. **Read the index.** Open the profile's `README.md` and read the files it lists for every task: at minimum `site.md`, `product.md`, and the Decisions table plus the last two weeks of `aeo-seo-log.md`. Open the other files (banks, competitors, research) only when this task needs them.
 3. **Respect what's settled.** If a decision in the log rules out this work, or the log shows it's already done, stop and say so instead of redoing it. Decisions win over this skill when they conflict.
-4. **Check OpenSEO.** Run `whoami` on the OpenSEO MCP. If it isn't connected, stop and point the user to the OpenSEO setup in this repo's README. Never guess search volumes or rankings.
+4. **Check OpenSEO.** Run `whoami` on the OpenSEO MCP, then `list_projects` to get the ID of the project `site.md` names. If it isn't connected, stop and point the user to the OpenSEO setup in this repo's README. Never guess search volumes or rankings.
 5. **No profile?** Stop and offer two choices: run `aeo-seo-setup` (recommended), or point to where the profile lives.
 
 Never state a fact about the product that isn't in one of the fact sources `product.md` lists. If the work needs one that isn't there, ask, or leave a clearly marked `[placeholder]`.
@@ -69,10 +69,10 @@ This is the ceiling for every sentence on the page, so it comes first.
 **C. Search data**
 - **Already ranking?** Run `get_search_console_performance` (free) for the target query and its close variants, with dimensions `['query','page']`. If one of the site's pages sits at positions 5–20 for it, update that page instead and tell the user.
 - **Real numbers.** Get volume, KD and CPC for the target query and its family in one `get_keyword_metrics` call: `<subject> api`, `<subject> integration`, `<product> <subject>`, `<subject> pricing`, `how to <task> with <subject>`, plus question forms. Confirm the target query, or swap in a variant with more demand or lower difficulty.
-- **Read the live results** (`get_serp_results`, depth 20) like an editor:
+- **Read the live results** (`get_serp_results`, depth 20, `finalUrls: true`) like an editor:
   - **Format:** product pages, official docs, or how-to articles? If the top results are all how-tos, a `blog-post` may win this query better than a feature page. Say so and let the user choose.
-  - **AI Overview:** if one shows, the first answer sentence must be quotable on its own.
-  - **People Also Ask:** the first source for FAQs.
+  - **AI Overview:** OpenSEO says only whether one shows, not its text. If one shows, the first answer sentence must be quotable on its own.
+  - **People Also Ask:** OpenSEO says only whether the block shows, not its questions. Gather the questions from autocomplete question forms and AI answers instead (see `references/openseo-credits.md`). They're the first source for FAQs.
   - **Who ranks, and what they miss:** no limits stated, no code, vague coverage. Those gaps are the angle.
   - Use `exa-search` (or web search), or `explore_prompt` for a key prompt, to see what AI engines answer and cite, and whether they name the product.
 - **Overlap with the site's own pages.** Sibling feature pages (the capability page that lists this platform, the integration pages under this capability) and blog posts on the subject: fetch their queries' results in the same batch and compare the top-10 URL sets.
@@ -80,7 +80,7 @@ This is the ceiling for every sentence on the page, so it comes first.
   - **30% or more:** don't build. Update the existing page and tell the user.
 
 **D. What people ask**
-- Start with `user-questions.md`, then run `last30days` on the subject ("<subject> api", "<subject> integration", "how do you <task> on <platform>"). For anything older, or if `last30days` isn't installed, use `exa-search` or web search with `site:reddit.com` or `site:news.ycombinator.com`.
+- Start with `user-questions.md`, then run `last30days` on the subject ("<subject> api", "<subject> integration", "how do you <task> on <platform>"). For anything older, or if `last30days` isn't installed, use `exa-search` with the question phrased the way a person would post it and no domain filter (it returns forum threads and community posts in one pass); without it, web search on dev.to, Indie Hackers, Stack Overflow and GitHub Discussions. Don't rely on `site:reddit.com`: Reddit refuses most automated reads. If nothing turns up, say so and move on.
 - Collect 5–8 questions people actually ask, worded their way, with links. Prefer the ones that probe limits and setup ("does it support…", "do I need app review…", "how long does…"). They become FAQs. Log new threads in `user-questions.md`.
 - A quote goes on the page only if the template has a slot for one, and then only verbatim with a working link.
 
