@@ -21,6 +21,7 @@ These win over the skills' default rules when they conflict.
 | 2026-11-19 | Keep this profile public, in `site/aeo-seo/`. | It's a live example of the skills running on their own site | Something in it needs to be private |
 | 2026-11-19 | Every change ships through a branch and a PR that Mika merges. Never push to main. | Every change so far has shipped that way | Never |
 | 2026-11-20 | Use Vercel Web Analytics for site visits, AI referrers included, and GitHub Insights → Traffic for repo referrers. | Nothing measured visits before | A signup or email CTA is added |
+| 2026-12-04 | No pages for MCP queries ("google search console mcp", "seo mcp") until we ship an MCP. | We read Search Console through OpenSEO; a page would promise something we don't have | We ship an MCP |
 | 2026-11-19 | A change to a shared component in `site/src/` gets made in content-creation-skills too. | The two sites share one design system (`site/README.md`) | The sites split |
 
 ---
@@ -28,6 +29,16 @@ These win over the skills' default rules when they conflict.
 ## Log
 
 ### 2026-12-04
+- [decision] Topic plan: 7 pages around Claude Code and Codex SEO skills, AI citations and DIY SEO, in this order:
+  1. "claude code seo audit" → feature-page (capability), /features/claude-code-seo-audit, supports / — score 27
+  2. "claude seo skill" → blog-post (listicle), /blog/claude-seo-skills, supports /features/claude-code-seo-audit — score 54
+  3. "claude-seo alternative" → comparison-page (alternative), /alternatives/claude-seo, supports /blog/claude-seo-skills — score 27
+  4. "codex seo skill" → feature-page (capability), /features/codex-seo-skills, supports / — score 27
+  5. "how to get cited by chatgpt" → blog-post (how-to), /blog/how-to-get-cited-by-chatgpt, supports / — score 24
+  6. "how to use claude code for seo" → blog-post (how-to), /blog/claude-code-for-seo, supports /features/claude-code-seo-audit — score 18
+  7. "seo for startups" → blog-post (how-to), /blog/seo-for-startups, supports /blog/claude-seo-skills — added by Mika over the score (learn, W2 fails the learn rule); angle: SEO with no budget, using free open-source skills
+- [decision] Feature page first: the other pages link to it. Dropped "google search console mcp" (we ship no MCP; see Decisions).
+- [research] Topic plan data: 43 keywords measured, 22 results pages read, 108 credits.
 - [change] Skill list on the homepage: topic-plan, comparison-page, feature-page and use-case-page are now available, alongside setup, technical-audit and blog-post. aeo-seo-weekly is marked building.
 - [research] IndexNow: the first production run (2026-11-20) returned HTTP 202. Ticked in site.md.
 
