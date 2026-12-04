@@ -8,8 +8,6 @@ The skills are generic. Everything about your site lives in a small `aeo-seo/` f
 
 Built by [Mika Reyes](https://mikareyes.com) ([@its.mikareyes](https://instagram.com/its.mikareyes)) at [King's Cross Labs](https://kingscrosslabs.com). These are the skills I use to run AEO and SEO for my own products every week.
 
-> **Status:** scaffolding. The skill folders exist; the methods are being moved in from the private versions, one skill at a time.
-
 ## Skill map
 
 ```
@@ -52,16 +50,16 @@ aeo-seo-weekly → picks this week's queries and the pages to update → the pag
 ✅ available now · 🚧 being built · 🔜 coming soon
 
 **Site-wide**
-- 🚧 [`aeo-seo-setup`](skills/aeo-seo-setup/): builds your `aeo-seo/` site profile by reading your repo and live site, interviewing you for the rest, and connecting OpenSEO.
-- 🚧 [`aeo-seo-technical-audit`](skills/aeo-seo-technical-audit/): audits the live site against 28 foundation checks, delivers a graded visual HTML report (problem → principle → fix prompt), implements the fixes you pick with parallel subagents, then re-audits to prove they stuck.
-- 🔜 [`aeo-seo-weekly`](skills/aeo-seo-weekly/): a weekly routine that reads Search Console, checks indexing, proposes the week's queries, and lists the pages to update.
+- ✅ [`aeo-seo-setup`](skills/aeo-seo-setup/): builds your `aeo-seo/` site profile by reading your repo and live site, interviewing you for the rest, and connecting OpenSEO.
+- ✅ [`aeo-seo-technical-audit`](skills/aeo-seo-technical-audit/): audits the live site against 28 foundation checks, delivers a graded visual HTML report (problem → principle → fix prompt), implements the fixes you pick with parallel subagents, then re-audits to prove they stuck.
+- 🚧 [`aeo-seo-weekly`](skills/aeo-seo-weekly/): a weekly routine that reads Search Console, checks indexing, proposes the week's queries, and lists the pages to update.
 
 **Pages**
-- 🚧 [`topic-plan`](skills/topic-plan/): proposes a cluster of 8–12 pages from real search data, scored and ordered, linked into the pages you already have.
-- 🚧 [`blog-post`](skills/blog-post/): research, brief, draft and ship one post (how-to, listicle, explainer or changelog), with approval before drafting and before publishing. Also updates existing posts.
-- 🚧 [`comparison-page`](skills/comparison-page/): an "X alternative" or "you vs X" page with sourced, dated competitor facts.
-- 🚧 [`feature-page`](skills/feature-page/): a page for one integration or one capability of your product, using only facts your code or docs back up.
-- 🚧 [`use-case-page`](skills/use-case-page/): a page for one kind of customer, in their words, grounded in real customer evidence.
+- ✅ [`topic-plan`](skills/topic-plan/): proposes a cluster of 8–12 pages from real search data, scored and ordered, linked into the pages you already have.
+- ✅ [`blog-post`](skills/blog-post/): research, brief, draft and ship one post (how-to, listicle, explainer or changelog), with approval before drafting and before publishing. Also updates existing posts.
+- ✅ [`comparison-page`](skills/comparison-page/): an "X alternative" or "you vs X" page with sourced, dated competitor facts.
+- ✅ [`feature-page`](skills/feature-page/): a page for one integration or one capability of your product, using only facts your code or docs back up.
+- ✅ [`use-case-page`](skills/use-case-page/): a page for one kind of customer, in their words, grounded in real customer evidence.
 
 **Off-site**
 - 🔜 `forum-replies`: drafts helpful replies to the forum and Reddit threads where people ask about your topic.
@@ -127,6 +125,31 @@ aeo-seo/
 - **More than one site?** List them in your global `CLAUDE.md` or `AGENTS.md` under `AEO/SEO sites:`, one `name: path` per line, so "write a blog post for <site>" works from anywhere.
 
 Your profile lives in your project, not in this repo, so updating the skills never overwrites it.
+
+## Where your own context goes
+
+The skills hold the method. Everything about you lives in one place: your site's `aeo-seo/` folder. Nothing site-specific is ever written into a skill.
+
+| You want to... | Put it in |
+|---|---|
+| Describe your site, product or competitors | `site.md`, `product.md`, `competitors.md` |
+| Overrule a skill's rule on your site (no year in titles, no limits FAQ, a different scoring model) | A row in the Decisions table in `aeo-seo-log.md`. Decisions win over the skills |
+| Reuse docs you already keep elsewhere (a strategy doc, a brand guide, a notes repo, a shared drive) | A row in the profile `README.md` → "Files that live somewhere else". Link it; don't copy it |
+| Add steps only your team runs (post to your chat tool, file tickets in your tracker) | Your own small skill that calls these skills, kept in your private skills folder |
+| Improve the method for every site | A pull request to this repo |
+
+The test for a pull request: would the change be right on someone else's site? If yes, it belongs in the skill. If it's only true for your site, it belongs in your profile.
+
+### Using the skills and improving them at the same time
+
+If you want to fix a skill while you use it, install it as a link to your clone instead of a copy:
+
+```bash
+git clone https://github.com/kingscrosslabs/aeo-seo-skills ~/aeo-seo-skills
+for s in ~/aeo-seo-skills/skills/*/; do ln -s "${s%/}" ~/.claude/skills/"$(basename "$s")"; done
+```
+
+Every agent run then uses your clone. A method fix is a branch and a pull request from that folder; your sites' profiles stay in their own repos.
 
 ## Contributing
 

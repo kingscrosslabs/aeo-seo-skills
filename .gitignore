@@ -2,7 +2,7 @@
 node_modules/
 __pycache__/
 
-# Local test installs from `npx skills add`
-.claude/skills/
+# Local agent state and test installs from `npx skills add`
+.claude/
 .agents/
 skills-lock.json

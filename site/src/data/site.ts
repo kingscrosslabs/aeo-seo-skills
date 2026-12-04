@@ -80,17 +80,17 @@ export const site = {
         {
           slug: "aeo-seo-setup",
           blurb: "Builds your aeo-seo/ site profile by reading your repo and live site, interviewing you for the rest, and connecting OpenSEO.",
-          status: "building",
+          status: "available",
         },
         {
           slug: "aeo-seo-technical-audit",
           blurb: "Audits your live site against 28 foundation checks, gives you a graded report, fixes what you pick and re-audits to prove it stuck.",
-          status: "building",
+          status: "available",
         },
         {
           slug: "aeo-seo-weekly",
           blurb: "A weekly routine: reads Search Console, checks indexing, proposes the week's queries and lists the pages to update.",
-          status: "soon",
+          status: "building",
         },
       ],
     },
@@ -100,27 +100,27 @@ export const site = {
         {
           slug: "topic-plan",
           blurb: "Proposes a cluster of 8 to 12 pages from real search data, scored, ordered and linked into the pages you already have.",
-          status: "building",
+          status: "available",
         },
         {
           slug: "blog-post",
           blurb: "Researches, briefs, drafts and ships one post, with your approval before drafting and before publishing. Also updates old posts.",
-          status: "building",
+          status: "available",
         },
         {
           slug: "comparison-page",
           blurb: "An “X alternative” or “you vs. X” page with sourced, dated facts about the competitor.",
-          status: "building",
+          status: "available",
         },
         {
           slug: "feature-page",
           blurb: "A page for one integration or capability, using only facts your code or docs back up.",
-          status: "building",
+          status: "available",
         },
         {
           slug: "use-case-page",
           blurb: "A page for one kind of customer, in their words, grounded in real customer evidence.",
-          status: "building",
+          status: "available",
         },
       ],
     },

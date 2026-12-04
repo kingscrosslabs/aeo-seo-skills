@@ -27,6 +27,10 @@ These win over the skills' default rules when they conflict.
 
 ## Log
 
+### 2026-12-04
+- [change] Skill list on the homepage: topic-plan, comparison-page, feature-page and use-case-page are now available, alongside setup, technical-audit and blog-post. aeo-seo-weekly is marked building.
+- [research] IndexNow: the first production run (2026-11-20) returned HTTP 202. Ticked in site.md.
+
 ### 2026-11-20
 - [research] Technical audit: overall C− (A D+, B D+, C A, D F). Report: research/audits/technical-audit-2026-11-20.html. Evidence: research/audits/2026-11-20/.
 - [research] Search Console URL inspection: homepage "Submitted and indexed", Google's canonical matches ours.

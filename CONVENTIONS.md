@@ -11,6 +11,8 @@ How every skill in this repo is built. Read this before adding or editing a skil
 
 A skill never hardcodes anything about one site: no domain, brand name, folder path, command, price or competitor. If a step needs one of those, it reads it from the profile. If the profile doesn't have it, the skill asks and offers to add it.
 
+**Nothing custom in a skill.** Everything one site or one team needs lives in that site's profile: facts in `site.md`, `product.md` and `competitors.md`; site-only rules in the Decisions table; docs kept elsewhere linked from the profile README's "Files that live somewhere else" table. Team workflow steps (chat posts, tickets, trackers) go in a private wrapper skill that calls these skills, never in them. If a skill needs a site value the templates don't have, add the field to `aeo-seo-setup/templates/aeo-seo/` in the same pull request.
+
 **Precedence:** the site's **Decisions** table (in `aeo-seo-log.md`) wins over the method when they conflict. Everything else in the method holds on every site. When a site keeps needing a rule the method doesn't have, add it to the method instead of repeating the decision on each site.
 
 ## Layout
@@ -49,10 +51,10 @@ Keep SKILL.md under about 400 lines. Move long tables, frameworks and examples i
 
 Before doing anything, load the site's AEO/SEO profile.
 
-1. **Find it.** Check the project's CLAUDE.md or AGENTS.md for a line starting `AEO/SEO profile:` and use that path. Otherwise use `aeo-seo/README.md` in the current project. If the user names a site you're not in, check their global CLAUDE.md or AGENTS.md for an `AEO/SEO sites:` list and use that site's path.
+1. **Find it.** Check the project's CLAUDE.md or AGENTS.md for a line starting `AEO/SEO profile:` and use that path. Otherwise use `aeo-seo/README.md` in the current project. If it isn't there, search the project for `aeo-seo/README.md` (skip `node_modules`): use it if there's exactly one, and ask which site if there are several. If the user names a site you're not in, check their global CLAUDE.md or AGENTS.md for an `AEO/SEO sites:` list and use that site's path.
 2. **Read the index.** Open the profile's `README.md` and read the files it lists for every task: at minimum `site.md`, `product.md`, and the Decisions table plus the last two weeks of `aeo-seo-log.md`. Open the other files (banks, competitors, research) only when this task needs them.
 3. **Respect what's settled.** If a decision in the log rules out this work, or the log shows it's already done, stop and say so instead of redoing it. Decisions win over this skill when they conflict.
-4. **Check OpenSEO.** Run `whoami` on the OpenSEO MCP. If it isn't connected, stop and point the user to the OpenSEO setup in this repo's README. Never guess search volumes or rankings.
+4. **Check OpenSEO.** Run `whoami` on the OpenSEO MCP, then `list_projects` to get the ID of the project `site.md` names. If it isn't connected, stop and point the user to the OpenSEO setup in this repo's README. Never guess search volumes or rankings.
 5. **No profile?** Stop and offer two choices: run `aeo-seo-setup` (recommended), or point to where the profile lives.
 
 Never state a fact about the product that isn't in one of the fact sources `product.md` lists. If the work needs one that isn't there, ask, or leave a clearly marked `[placeholder]`.
@@ -63,7 +65,7 @@ Never state a fact about the product that isn't in one of the fact sources `prod
 | Tool | Status | What the skills use it for | Fallback when missing |
 |---|---|---|---|
 | [OpenSEO](https://openseo.so) MCP | **Required** | Search Console data, keyword volume and difficulty, live search results, keyword ideas, the research log | None. The skill stops and points to the README setup |
-| `last30days` | Recommended | Recent, linkable quotes from Reddit, X, Hacker News and YouTube | Web search with `site:reddit.com` / `site:news.ycombinator.com`. Every quote still needs a working link |
+| `last30days` | Recommended | Recent, linkable quotes from Reddit, X, Hacker News and YouTube | `exa-search` with question-phrased searches and no domain filter, then web search on dev.to, Indie Hackers, Stack Overflow and GitHub Discussions (Reddit refuses most automated reads). Every quote still needs a working link |
 | `exa-search` | Recommended | What AI engines cite, older threads, expert sources | The agent's built-in web search |
 | `humanizer` | Recommended | Rewrite pass that strips AI-writing patterns | The skill's `references/de-ai-checklist.md`, applied by hand |
 | `no-ai-slop` | Recommended | Detect pass on the rewritten draft | The same checklist, run a second time as a detect-only pass |

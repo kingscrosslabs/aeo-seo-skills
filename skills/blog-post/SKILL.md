@@ -19,10 +19,10 @@ Writes one blog post that can rank in Google and be quoted by AI answer engines,
 
 Before doing anything, load the site's AEO/SEO profile.
 
-1. **Find it.** Check the project's CLAUDE.md or AGENTS.md for a line starting `AEO/SEO profile:` and use that path. Otherwise use `aeo-seo/README.md` in the current project. If the user names a site you're not in, check their global CLAUDE.md or AGENTS.md for an `AEO/SEO sites:` list and use that site's path.
+1. **Find it.** Check the project's CLAUDE.md or AGENTS.md for a line starting `AEO/SEO profile:` and use that path. Otherwise use `aeo-seo/README.md` in the current project. If it isn't there, search the project for `aeo-seo/README.md` (skip `node_modules`): use it if there's exactly one, and ask which site if there are several. If the user names a site you're not in, check their global CLAUDE.md or AGENTS.md for an `AEO/SEO sites:` list and use that site's path.
 2. **Read the index.** Open the profile's `README.md` and read the files it lists for every task: at minimum `site.md`, `product.md`, and the Decisions table plus the last two weeks of `aeo-seo-log.md`. Open the other files (banks, competitors, research) only when this task needs them.
 3. **Respect what's settled.** If a decision in the log rules out this work, or the log shows it's already done, stop and say so instead of redoing it. Decisions win over this skill when they conflict.
-4. **Check OpenSEO.** Run `whoami` on the OpenSEO MCP. If it isn't connected, stop and point the user to the OpenSEO setup in this repo's README. Never guess search volumes or rankings.
+4. **Check OpenSEO.** Run `whoami` on the OpenSEO MCP, then `list_projects` to get the ID of the project `site.md` names. If it isn't connected, stop and point the user to the OpenSEO setup in this repo's README. Never guess search volumes or rankings.
 5. **No profile?** Stop and offer two choices: run `aeo-seo-setup` (recommended), or point to where the profile lives.
 
 Never state a fact about the product that isn't in one of the fact sources `product.md` lists. If the work needs one that isn't there, ask, or leave a clearly marked `[placeholder]`.
@@ -59,11 +59,11 @@ No approval needed. Just do it, following `references/openseo-credits.md` for ev
 **A. Search data**
 - **Already ranking?** Run `get_search_console_performance` (free) for the target query and its close variants, with dimensions `['query','page']`. If one of the site's pages sits at positions 5–20 for it, update that page instead (see [Updating an existing post](#updating-an-existing-post)) and tell the user.
 - **Real numbers.** Get volume, KD and CPC for the target query and its modifier family in one `get_keyword_metrics` call: `best <topic>`, `<topic> free`, `<topic> pricing`, `<topic> api`, `<topic> alternatives`, `<a> vs <b>`, plus question forms. Confirm the target query, or swap in a variant with more demand or lower difficulty.
-- **Read the live results like an editor** (`get_serp_results` for the target query, depth 20):
+- **Read the live results like an editor** (`get_serp_results` for the target query, depth 20, `finalUrls: true`):
   - **Format:** what kind of page ranks (a list, a guide, a product page)? Match it. Don't fight the results page.
-  - **List length and depth:** how many items the ranking lists carry, and roughly how long the top 5 pages are. That sets the item count and word target.
-  - **AI Overview:** if one shows, the short answer and the first body sentence must be quotable on their own.
-  - **People Also Ask:** record the questions. They're the first source for FAQs and question H2s.
+  - **List length and depth:** how many items the ranking lists carry, and roughly how long the top 5 pages are. OpenSEO doesn't return either: fetch the top 3–5 pages to count. That sets the item count and word target.
+  - **AI Overview:** OpenSEO says only whether one shows, not its text. If one shows, the short answer and the first body sentence must be quotable on their own.
+  - **People Also Ask:** OpenSEO says only whether the block shows, not its questions. Gather the questions from autocomplete question forms and AI answers instead (see `references/openseo-credits.md`). They're the first source for FAQs and question H2s.
   - **Who ranks, and where they're weak:** stale dates, no pricing, no real user voices, no code. Those gaps are the angle.
   - Use `exa-search` (or web search) for what AI engines cite, and note whether any result names the product.
 - **Overlap with the site's own pages.** If another page on the site is close to this topic, fetch its query's results in the same batch and compare the two top-10 URL sets:
@@ -71,7 +71,7 @@ No approval needed. Just do it, following `references/openseo-credits.md` for ev
   - **30% or more:** don't build. Update the existing page and tell the user.
 
 **B. What real people say** (the quotes are what nobody else has)
-- Start with `user-questions.md`. Then run `last30days` on the topic with several phrasings: the topic itself, `<topic> pricing`, `alternative to <x>`, `switching from <x>`, `how do you <task>`. For anything older, or if `last30days` isn't installed, use `exa-search` or web search with `site:reddit.com` or `site:news.ycombinator.com`.
+- Start with `user-questions.md`. Then run `last30days` on the topic with several phrasings: the topic itself, `<topic> pricing`, `alternative to <x>`, `switching from <x>`, `how do you <task>`. For anything older, or if `last30days` isn't installed, use `exa-search` with the question phrased the way a person would post it and no domain filter (it returns forum threads and community posts in one pass); without it, web search on dev.to, Indie Hackers, Stack Overflow and GitHub Discussions. Don't rely on `site:reddit.com`: Reddit refuses most automated reads. If nothing turns up, say so and move on.
 - Pick **6–10 verbatim quotes** that fit the type:
 
   | Type | Quotes to look for |
@@ -84,7 +84,7 @@ No approval needed. Just do it, following `references/openseo-credits.md` for ev
 - **Every quote needs a working public link** to the exact post or comment. Open it and check the words match exactly. No link, or no exact match, means no quote. Use `…` for cuts and `[brackets]` for substitutions. Never paraphrase and present it as a quote.
 - Prefer quotes that name a specific pain: a dollar figure, a missing feature, hours lost. Dedupe by author. Outside listicles, skip quotes that name a competitor.
 - **Find the hook:** the pain that repeats most across the quotes becomes the opening angle, in the users' own words.
-- **Fan-out questions:** People Also Ask first, then 5–8 in total, including ones an AI engine would also answer ("…vs…", "how much…", "is it free…", "do I need…"). These become H2s and FAQs.
+- **Fan-out questions:** the questions from autocomplete and AI answers first, then 5–8 in total, including ones an AI engine would also answer ("…vs…", "how much…", "is it free…", "do I need…"). These become H2s and FAQs.
 - Log new threads in `user-questions.md` in its format.
 
 **C. Facts, experience and experts**

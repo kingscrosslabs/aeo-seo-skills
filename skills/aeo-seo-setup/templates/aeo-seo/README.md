@@ -32,7 +32,9 @@ These three are the minimum. No skill runs without them.
 **Quick picks:**
 - **Blog post:** the three "every task" files, then `query-bank.md`, `experience-bank.md`, `user-questions.md` and `research/`.
 - **Comparison page:** the three "every task" files, then `competitors.md` and `research/`.
-- **Topic plan:** the three "every task" files, then `query-bank.md` and `user-questions.md`.
+- **Feature page:** the three "every task" files, then `query-bank.md`, `user-questions.md` and `research/`.
+- **Use-case page:** the three "every task" files, then the customer evidence `product.md` points to, `experience-bank.md`, `user-questions.md` and `research/`.
+- **Topic plan:** the three "every task" files, then `query-bank.md`, `user-questions.md`, `experience-bank.md` (which topics have approved entries), `competitors.md` and `research/serps/`.
 - **Weekly routine:** everything above.
 
 ---
