@@ -69,5 +69,5 @@ Checked against the live site on 2026-11-19.
 - [x] Sitemap submitted in Google Search Console (URL inspection shows "Submitted and indexed", 2026-11-20)
 - [x] Verified in Bing Webmaster Tools, sitemap submitted (Mika confirmed 2026-11-20)
 - [x] Submitted to Brave Search (https://search.brave.com/submit-url) (Mika, 2026-11-20)
-- [ ] IndexNow pings Bing on every production deploy <!-- Workflow added 2026-11-20; tick once the first production run logs 200 or 202 -->
+- [x] IndexNow pings Bing on every production deploy (first production run returned 202, 2026-11-20)
 - **Credit budget:** <!-- Not set. Account balance was 19,811 credits on 2026-11-19, shared with the Adeli, LedaChat and Mika Reyes projects. -->

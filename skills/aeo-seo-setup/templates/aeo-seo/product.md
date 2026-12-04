@@ -38,6 +38,10 @@ The skills never state a product fact that isn't in one of these. If a page need
 | Approved claims and FAQs | <!-- Example: src/lib/faqs.ts --> |
 | What the product actually does | <!-- Example: the API docs at /docs --> |
 
+## Where customer evidence lives
+
+<!-- Where the real words of buyers are: call notes, interview transcripts, support tickets, CRM notes, onboarding answers, reviews. use-case-page reads these to find the problems a page leads with. Private evidence shapes the copy; it's only quoted on a page with permission. Example: call notes in the sales folder of the team drive; support tickets in the help desk, tagged by plan -->
+
 ## Proof you can cite
 
 <!-- Customer counts, outcomes, awards, press. Only what you're happy to publish, with dates. The detailed first-hand material goes in experience-bank.md. -->

@@ -17,4 +17,6 @@ Who searchers compare you against. Comparison pages and listicles read this befo
 - **Who it's best for:** <!-- Its one true strength, the honest "best for" -->
 - **Where you're stronger:** <!-- Only what you can prove -->
 - **Pricing:** <!-- Entry price and what's gated behind which tier --> · source: <!-- URL --> · checked: <!-- YYYY-MM-DD -->
+- **Docs and changelog:** <!-- URLs, for features and limits --> · checked: <!-- YYYY-MM-DD -->
+- **Our page:** <!-- The site's comparison page for this competitor, and whether it's listed on the hub. Example: /compare/paybook, listed -->
 - **Notes:** <!-- Renames, acquisitions, queries it ranks for that you don't want -->

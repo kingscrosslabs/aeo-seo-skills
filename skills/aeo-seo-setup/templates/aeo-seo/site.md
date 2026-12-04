@@ -29,6 +29,8 @@ The facts about the website itself. The skills read this to know where pages go,
 
 <!-- Delete rows for page types the site doesn't have yet. The page skills offer to create the first one. -->
 
+- **Where a new page gets registered:** <!-- Per page type, every file that must list a new page besides its own source file: the list of pages, a hub or index, nav and footer, a Markdown mirror registry, structured data, tests. Example: comparison pages → src/lib/routes.ts, src/app/compare/page.tsx (hub), src/components/footer.tsx. If this is empty, the page skills find the places by searching the repo for the "Copy this one" page's slug, then offer to save the list here -->
+
 - **List of every page:** <!-- The file the skills read for internal links. Example: src/lib/routes.ts, or the live /sitemap.xml -->
 - **Authors:** <!-- Who can be bylined, where their bios live, and who writes what. Example: src/lib/authors.ts; code-heavy posts go to the CTO -->
 
@@ -36,8 +38,8 @@ The facts about the website itself. The skills read this to know where pages go,
 
 | Step | Command | Notes |
 |---|---|---|
-| Scaffold a post | <!-- npm run blog:new <type> <slug> --> | <!-- Leave empty if there's none; the skill copies the template by hand --> |
-| Check a page | <!-- npm run blog:check <slug> --> | <!-- What it validates: title length, links, frontmatter --> |
+| Scaffold a page | <!-- npm run blog:new <type> <slug> --> | <!-- One row per page type if they differ. Leave empty if there's none; the skill copies the "Copy this one" page by hand --> |
+| Check a page | <!-- npm run blog:check <slug> --> | <!-- What it validates: title length, links, frontmatter. Add rows for typecheck, lint or tests a page change must pass --> |
 | Build | <!-- npm run build --> | <!-- Anything to avoid, e.g. a build that pings IndexNow --> |
 
 ## Shipping

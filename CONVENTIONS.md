@@ -11,6 +11,8 @@ How every skill in this repo is built. Read this before adding or editing a skil
 
 A skill never hardcodes anything about one site: no domain, brand name, folder path, command, price or competitor. If a step needs one of those, it reads it from the profile. If the profile doesn't have it, the skill asks and offers to add it.
 
+**Nothing custom in a skill.** Everything one site or one team needs lives in that site's profile: facts in `site.md`, `product.md` and `competitors.md`; site-only rules in the Decisions table; docs kept elsewhere linked from the profile README's "Files that live somewhere else" table. Team workflow steps (chat posts, tickets, trackers) go in a private wrapper skill that calls these skills, never in them. If a skill needs a site value the templates don't have, add the field to `aeo-seo-setup/templates/aeo-seo/` in the same pull request.
+
 **Precedence:** the site's **Decisions** table (in `aeo-seo-log.md`) wins over the method when they conflict. Everything else in the method holds on every site. When a site keeps needing a rule the method doesn't have, add it to the method instead of repeating the decision on each site.
 
 ## Layout
