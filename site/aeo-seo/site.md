@@ -47,7 +47,7 @@ The site is one page today. All of its copy (hero, explainer, skill list, FAQs) 
 
 Checked against the live site on 2026-11-19.
 
-- [x] Sitemap (`/sitemap-index.xml` → `/sitemap-0.xml`; `/sitemap.xml` is a 404)
+- [x] Sitemap (`/sitemap-index.xml` → `/sitemap-0.xml`; `/sitemap.xml` 301s to the index via `vercel.json`)
 - [x] robots.txt (allows all, points to the sitemap index)
 - [x] `llms.txt` / `llms-full.txt` (generated from `site.ts` by `site/src/lib/markdown.ts`, 2026-11-20; live after the audit-fix PR merges)
 - [x] A Markdown mirror of each page (`/index.md`, 2026-11-20)
