@@ -27,6 +27,8 @@ Before doing anything, load the site's AEO/SEO profile.
 
 Never state a fact about the product that isn't in one of the fact sources `product.md` lists. If the work needs one that isn't there, ask, or leave a clearly marked `[placeholder]`.
 
+Never publish anything from `product.md` → Private, not quoted, paraphrased or hinted at, on a page or in any public file (`llms.txt`, structured data, alt text, commit messages on a public repo). It's context for you, not copy.
+
 **For this skill, also read:**
 - `site.md` → the Blog post row of "Where each page type lives", the Commands, Shipping, Authors and "What the site does automatically".
 - The blog's own README or template, if `site.md` points to one. It sets the post format: which fields exist (short answer, description, CTA, related pages, author, draft flag, dates) and what they're called.

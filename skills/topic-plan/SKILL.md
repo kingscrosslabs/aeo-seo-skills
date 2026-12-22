@@ -25,6 +25,8 @@ Before doing anything, load the site's AEO/SEO profile.
 
 Never state a fact about the product that isn't in one of the fact sources `product.md` lists. If the work needs one that isn't there, ask, or leave a clearly marked `[placeholder]`.
 
+Never publish anything from `product.md` → Private, not quoted, paraphrased or hinted at, on a page or in any public file (`llms.txt`, structured data, alt text, commit messages on a public repo). It's context for you, not copy.
+
 **For this skill, also read:**
 - `site.md` → Primary goal (it sets the Intent score), "Where each page type lives", the List of every page, and Search data (the OpenSEO project, the Search Console property and the credit budget).
 - `product.md` → Who it's for, Who it isn't for, and What makes it different. They set the Fit score.

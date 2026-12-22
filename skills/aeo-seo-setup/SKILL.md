@@ -13,7 +13,7 @@ Builds the `aeo-seo/` folder that every other skill in this repo reads before do
 aeo-seo/
 ├── README.md            # index: which file each skill reads
 ├── site.md              # domain, stack, page locations, commands, shipping, what's automatic, search data
-├── product.md           # what it is, who it's for and not for, differentiators, voice, fact sources
+├── product.md           # what it is, who it's for and not for, differentiators, voice, fact sources, private context
 ├── competitors.md       # sourced, dated competitor facts
 ├── aeo-seo-log.md       # Decisions table + dated log
 ├── query-bank.md        # queries considered or targeted, with search data
@@ -93,6 +93,7 @@ Before calling it done:
 - Every linked file opens.
 - The OpenSEO project and Search Console property are named in `site.md`.
 - No fact in `product.md` came from you rather than the user or a source file.
+- Anything the user said must stay internal is in `product.md` → Private, and nowhere else in a file that gets published.
 
 ## Related skills
 

@@ -25,6 +25,7 @@ Ask two or three questions at a time and wait for the answers. Skip any question
 ## Round 6: proof and experience (optional)
 1. Any first-hand stories, product stats or customer quotes you'd be happy to publish? Each one goes into `experience-bank.md` as `pending` until you approve it.
 2. Who can be the byline on pages, and who writes what?
+3. Is there anything true the skills should know but must never publish? (Missing proof, embargoed launches, sensitive deals.) It goes in `product.md` → Private.
 
 ## Round 7: shipping
 1. How does a change go live? Who has to review it?

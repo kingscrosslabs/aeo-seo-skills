@@ -45,3 +45,7 @@ The skills never state a product fact that isn't in one of these. If a page need
 ## Proof you can cite
 
 <!-- Customer counts, outcomes, awards, press. Only what you're happy to publish, with dates. The detailed first-hand material goes in experience-bank.md. -->
+
+## Private (never publish)
+
+<!-- Things that are true and help the skills judge what to write, but must never appear on the site or in any public file, not even paraphrased or hinted at. The skills read this as context and never as copy. Example: no customer outcomes we can share publicly yet, so pages leave outcome claims out and never say there are none; a launch date that's still under embargo; a competitor we're in partnership talks with. -->

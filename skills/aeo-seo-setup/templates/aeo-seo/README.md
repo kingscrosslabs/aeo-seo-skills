@@ -11,7 +11,7 @@ Keep this file short. It's an index, not a strategy doc.
 | File | What's in it |
 |---|---|
 | `site.md` | The website: domain, stack, where each page type lives, the commands to scaffold, check, preview and ship, what the site generates automatically, and the OpenSEO project |
-| `product.md` | What you sell, who it's for and who it isn't for, what makes it different, the voice, and the files that hold the true product facts |
+| `product.md` | What you sell, who it's for and who it isn't for, what makes it different, the voice, the files that hold the true product facts, and private context that never gets published |
 | `aeo-seo-log.md` | The **Decisions** table (read all of it) and the dated log (read the last two weeks) |
 
 These three are the minimum. No skill runs without them.
